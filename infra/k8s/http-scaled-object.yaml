@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: capable-ritchie-05d60dc051-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-9e8ea5-coll-4ca752c93bea4f93b8962264508e0a60/ # e.g. /infallible-naveen-... capable-ritchie-05d60dc051/
+  scaleTargetRef:
+    name: capable-ritchie-05d60dc051-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: capable-ritchie-05d60dc051-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
